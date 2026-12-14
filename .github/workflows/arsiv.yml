@@ -1,0 +1,41 @@
+name: SOFF şeffaf MOV arşivi
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  arsiv:
+    if: github.repository == 'baharercili/soff-filmler' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: On bir filmi doğrula ve tek ZIP olarak ekle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir movies
+          cd movies
+          cat > sha256.txt <<'SUMS'
+          08c7d93aa0d808f2a65ab85d6f9a80f2f409c46d8326164a2f4ba9a29391a4b6  SOFF-00-tepeden-60sn.mov
+          60f4d0c6f82f191c5b65f1204ee7fca75608cc70ee608003dd7ed3025a6d7601  SOFF-01-kompakt-60sn.mov
+          540caf2b53833192f4c29157e18b75b5e54c8a40351e2b4a70c0fdd08f8caf87  SOFF-02-sag-kose-60sn.mov
+          d27ea0d27324213be764645a918ad13f6e60d740143bc81323d6ecf551591c6d  SOFF-03-sol-kose-60sn.mov
+          9c70c7f3527c61945982fc2e87587e9becaf07fcb2d6cb8da5ca47789e99a99b  SOFF-04-acili-sehpa-60sn.mov
+          4c937e2c836a0d51ceb87723a19c9fc5ed9172c9bc8025d3a0b1bfd10d705e16  SOFF-05-cift-dinlenme-60sn.mov
+          744df75b2b977f1d5c7df01dbf339afc877b00fba3e6e3e01fca9dc845284984  SOFF-06-tek-dinlenme-60sn.mov
+          0dc4d7aa48d0ce7085d5cd35320ade260cb88584982532a9d3e26074fe14efcd  SOFF-07-kare-sehpa-60sn.mov
+          8d468b48b6c98f035df681d899948642f129fb94d157b2ff8982646e2d62751a  SOFF-08-ahsap-tonlari-60sn.mov
+          13c172236f98df271a78d6e92916c4cc3b9eb6c3506fe814fd7c2f4625904cdf  SOFF-09-salon-yerlesimleri-60sn.mov
+          b9010cc1183b9cfa3155344b8edcd3df1aa43fa67d039f5415ece4b3deb4923d  SOFF-10-renk-gecisleri-60sn.mov
+          SUMS
+          gh release download seffaf --pattern 'SOFF-*.mov'
+          test "$(find . -type f -name '*.mov' | wc -l)" -eq 11
+          sha256sum -c sha256.txt
+          archive=SOFF-11-Seffaf-Film.zip
+          zip -q -0 "$archive" SOFF-*.mov
+          unzip -tq "$archive"
+          test "$(stat -c %s "$archive")" -lt 2147483648
+          sha256sum "$archive"
+          gh release upload seffaf "$archive"

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ee">
+<title>SOFF · Şeffaf film galerisi</title>
+<meta name="description" content="11 SOFF filmini istediğin fon renginde izle, paylaş ve şeffaf MOV olarak indir.">
+<meta property="og:title" content="SOFF · Şeffaf film galerisi">
+<meta property="og:description" content="11 film, 170 yerleşim. Fon rengini seç, düzeni keşfet.">
+<meta property="og:image" content="https://baharercili.github.io/soff-filmler/soff.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2329392d'/%3E%3Ctext x='14' y='36' font-family='Georgia,serif' font-size='34' fill='%23f6f4ee'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="soff.css">
+<script defer src="soff.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-4.5-2.5 3-3a5 5 0 0 1 7 7l-3 3m-2 2-3 3a5 5 0 0 1-7-7l3-3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q5 6 0 12"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+</svg>
+<main>
+<figure id="stage" class="waiting">
+  <video id="film" loop muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+  <canvas id="screen" width="720" height="1280" aria-hidden="true"></canvas>
+  <button id="toggle" aria-label="Oynat"></button>
+  <div id="spinner" aria-hidden="true"></div>
+  <div class="bar">
+    <button id="playButton" aria-label="Oynat"><svg><use href="#play"/></svg></button>
+    <span id="time">0:00 / 1:00</span>
+    <input type="range" id="seek" min="0" max="59.97" step="0.01" value="0" aria-label="Filmde ilerle">
+    <button id="mute" aria-label="Sesi aç"><svg><use href="#quiet"/></svg></button>
+    <button id="expand" aria-label="Tam ekran"><svg><use href="#full"/></svg></button>
+  </div>
+</figure>
+<header>
+  <div class="chooser">
+    <span id="kicker"></span><svg><use href="#arrow"/></svg>
+    <select aria-label="Film seç" id="list"></select>
+  </div>
+  <div class="stepper">
+    <button id="prev" aria-label="Önceki film"><svg><use href="#arrow"/></svg></button>
+    <span id="position" aria-live="polite"></span>
+    <button id="next" aria-label="Sonraki film"><svg><use href="#arrow"/></svg></button>
+  </div>
+</header>
+<section>
+<h1>Şeffaflık testi</h1>
+<p id="meta"></p>
+<div class="cues" id="cues"></div>
+<p class="tip">İlgili kareyi durdurup fon rengini değiştirebilirsin.</p>
+<label for="color">Fon rengi <output id="hex" for="color">#000000</output></label>
+<div id="colors" role="group" aria-label="Fon renkleri"><input type="color" id="color" title="Kendi rengini seç" value="#000000"></div>
+<div class="actions">
+  <a id="save" class="primary">Şeffaf MOV’u indir <svg><use href="#download"/></svg></a>
+  <button id="share"><svg><use href="#link"/></svg><span>Bağlantıyı kopyala</span></button>
+</div>
+<div role="status" id="shareResult"></div>
+<p id="note">Seçtiğin renk yalnızca önizlemede görünür. MOV dosyası şeffaf kalır.</p>
+<p hidden id="error" role="alert">Önizleme açılamadı. Renkli fonlu MP4’ü aşağıdan izleyebilirsin.</p>
+<a class="fallback" id="mp4" target="_blank" rel="noopener">Renkli fonlarda MP4 önizlemesini izle</a>
+<div id="all"><a href="https://github.com/baharercili/soff-filmler/releases/tag/seffaf" id="archive" target="_blank" rel="noopener">11 filmin tümünü GitHub’da aç ↗</a></div>
+</section>
+</main>
+<noscript>Fon seçmek için JavaScript’i etkinleştir. <a href="https://github.com/baharercili/soff-filmler/releases/tag/seffaf">11 şeffaf filmi indir</a></noscript>
+</body></html>
