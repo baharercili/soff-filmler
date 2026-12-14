@@ -8,6 +8,8 @@ Film adından veya oklardan bir film seç. Sahne düğmeleri filmi işaretli kar
 
 [Şeffaf MOV dosyalarını indir](https://github.com/baharercili/soff-filmler/releases/tag/seffaf)
 
+[11 filmi tek ZIP olarak indir · 1,62 GB](https://github.com/baharercili/soff-filmler/releases/download/seffaf/SOFF-11-Seffaf-Film.zip)
+
 İndirilen filmler 1080 × 1920 piksel, 30 kare/sn ve alfa kanallı HEVC biçimindedir. Fon rengi yalnızca web önizlemesinde görünür. MOV dosyasını düzenlemek için alfa kanallı HEVC destekleyen bir uygulama kullan. Renkli fonlu MP4 önizlemelerini galerideki bağlantıdan açabilirsin.
 
 ## Web önizlemeleri

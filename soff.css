@@ -80,3 +80,5 @@ figure.large{position:fixed;inset:0;z-index:10}
 @media(max-width:390px){#kicker{white-space:normal}}
 @media(max-width:340px){.stepper{gap:0}.chooser{letter-spacing:.035em}.stepper span{font-size:11px}}
 @media(max-height:620px) and (min-width:701px){#time{font-size:10px}.bar{padding-inline:5px;gap:2px}.bar button{width:26px}}
+
+#archive{display:inline-flex;gap:7px;min-height:32px;align-items:center;font-weight:500;color:#29392d}#archive svg{width:16px;height:16px}#archive span{font-size:13px;font-weight:400;color:#64665e;margin-left:4px}#archive:hover{text-decoration:underline;text-underline-offset:3px}

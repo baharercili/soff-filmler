@@ -143,7 +143,14 @@ function showStill(frame){
  screenEl.after(im);im.src='kare/'+num(current)+'-'+frame+'.png';
  keep();
 }
+let seekToken=0;
 function jump(t){
+ const token=++seekToken,version=serial;
+ function retry(){
+   if(token!==seekToken||version!==serial||!video.seeking||video.readyState<1)return;
+   if(Math.abs(video.currentTime-t)<0.05)video.currentTime=Math.min(t+.004,59.98);
+ }
+ setTimeout(retry,350);
  if(video.readyState>=1){waitingSeek=null;video.currentTime=t}
  else waitingSeek=t;
 }
@@ -159,11 +166,12 @@ function updateControls(){
  restoreBar();tick();
 }
 function progress(){
- const t=video.currentTime||0;
+ const t=(still?Number(still.dataset.frame)/30:video.currentTime)||0;
  seek.value=t;$('time').textContent=(t>=60?'1:00':'0:'+num(Math.floor(t)))+' / 1:00';
  seek.setAttribute('aria-valuetext',t.toFixed(1).replace('.',',')+' saniye');
 }
 function start(){
+ if(still && video.seeking)jump((Number(still.dataset.frame)+.3)/30);
  const n=serial;
  video.play().catch(()=>{if(n===serial)updateControls()});
 }
@@ -186,7 +194,7 @@ function choose(i){
    btn.textContent=(frame/30).toLocaleString('tr-TR',{maximumFractionDigits:2})+' sn · '+name;
    btn.onclick=()=>{
      video.pause();clearCues();btn.setAttribute('aria-pressed','true');
-     jump((frame+.2)/30);showStill(frame);restoreBar();
+     showStill(frame);progress();jump(frame/30);restoreBar();
    };
    $('cues').appendChild(btn);
  }
